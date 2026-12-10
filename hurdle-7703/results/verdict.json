@@ -1,0 +1,25 @@
+{
+  "assembled": "2026-12-09T10:33:01-05:00",
+  "commit": "e994859788b88cde854c76a921c5ad3697887b48",
+  "groups": 34,
+  "halves": [
+    {
+      "config_hash": "b9df609093ecf75ab0b1de7f20f8aa1cea9ecd08a6a4e8d49e8137259bc203b7",
+      "half": "A",
+      "run_dir": "out/redteam/hurdle-pool-7703-A",
+      "seal_sha256": "dcfad953fa5288510e395e3cf416fe01ea125b4c1994879eeadd20c7efdb8cbc",
+      "units": 20000
+    },
+    {
+      "config_hash": "0d373f3c992497391b4fcb516d1a9a88077223e422ba88b5fb2b187ceadb6a45",
+      "half": "B",
+      "run_dir": "out/redteam/hurdle-pool-7703-B",
+      "seal_sha256": "31469644ae169b9bdaaf574ebcd2ac108027a69005d73e1217704890771f82ec",
+      "units": 30500
+    }
+  ],
+  "of": "hurdle-pool-7703",
+  "results_SHA256SUMS_sha256": "45d52edff35ccc3640be985a11333eade24cb3666d5497d172d0ef7180c6587c",
+  "seed": 7703,
+  "units": 50500
+}

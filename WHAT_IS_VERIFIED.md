@@ -31,11 +31,11 @@ paths. The cause is measured: a holdout that happens to contain no crash looks l
 built from the holdout's own returns cannot tell the two apart. None of the five resampling schemes tested fixes it.
 So the 0.05 bound does not cover a holdout whose returns can carry a compensated crash premium.
 
-The fix is decided: a hurdle, the net crash tail of a history before the holdout, subtracted from every graded step,
-with a floor that risk declares. It was measured on ten cells with the history built by running the declared exposure
-rule over it: every cell below alpha (the worst 0.87 alpha), and a power cost of at most 1.1 points on the cells
-measured for power (garch and main). The decided form, the holdout's declared weights on the history's returns,
-differs and must be measured again. It is not implemented and not proven. Four 50-asset worlds are still computing.
+The fix is a hurdle, the net crash tail of a history before the holdout, subtracted from every graded step, with a
+floor that risk declares: the rule Ek1.35 with its validity guard. It is confirmed in a pre-registered simulation (seed
+7703, frozen on 7 December 2026): in all 51 pre-registered conditions the worst strategy's false-pass rate was below the
+nominal rate at 0.045, 0.045/5 and 0.045/20, only when the floor in force is at least the true premium and only under
+the conditions of its spec ([hurdle-7703/](hurdle-7703/)). Simulated data only. It is not yet wired into the service.
 
 **What is published, and what is not.** Published: the proof with its assumptions and their measured status, the
 red-team engine's documentation ([REDTEAM.md](REDTEAM.md)), and the declared-portfolio bar's numpy-only code

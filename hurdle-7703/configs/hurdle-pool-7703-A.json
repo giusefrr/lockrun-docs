@@ -1,0 +1,214 @@
+{
+  "name": "hurdle-pool-7703-A",
+  "task": "hurdle_pool_v3",
+  "mode": "confirmatory",
+  "seed": 7703,
+  "split": {
+    "of": "hurdle-pool-7703",
+    "half": "A",
+    "halves": {
+      "A": [
+        "u500-com-null",
+        "u500-com-rare-null",
+        "u50-com-rare-null",
+        "u50-com-null",
+        "u500-com-rare-c96-null",
+        "u500-com-rare-c192-null",
+        "u500-com-rare-c384-null",
+        "u50-com-rare-c96-null",
+        "u50-com-rare-c192-null",
+        "u50-com-rare-c384-null",
+        "u500-com-rare-c96-g-null",
+        "u500-com-rare-c96-L5-null"
+      ],
+      "B": [
+        "u500-com-rare-c192-g-null",
+        "u500-com-rare-c192-L5-null",
+        "skew-decade-null",
+        "u10-com-null",
+        "u50-com-freq-null",
+        "u50-com-L40-null",
+        "mixed50-null",
+        "u10-ind-null",
+        "u50-ind-null",
+        "u500-ind-null",
+        "skew-rare-null",
+        "skew-jumps-null",
+        "garch-skew-null",
+        "u50-com-power",
+        "u50-none-power",
+        "u50-com-L40-power",
+        "mixed50-power",
+        "main-power",
+        "garch-power",
+        "t3-power",
+        "skew-rare-power",
+        "skew-jumps-power"
+      ]
+    }
+  },
+  "runkey": "hurdle-pool-7703.runkey.pub",
+  "status": "READY FOR APPROVAL: UNAPPROVED, NOT STARTED. Drafted 7 Dec 2026: half A of the confirmatory measurement of the rule Ek1.35 with its validity guard (docs/HURDLE_E_7703_PLAN.md), the rule frozen (docs/HURDLE_FROZEN.json). Every unit is written sealed to the run key (hurdle-pool-7703.runkey.pub); the results are read once, on both halves, by `launch verdict`, with the run key's passphrase typed at a terminal. It cannot start until the run key exists, its sha256 is pinned in this config's provenance, and the provenance records an approval (hurdle-pool-7703-A.PROVENANCE.md; never here).",
+  "rule": "Ek1.35: E with every floor read at 1.35 x; validity guard v1 (cv_upper <= GUARD_CV_MAX)",
+  "spec": {
+    "path": "docs/HURDLE_E_RULE_SPEC.md",
+    "sha256": "6dd41fb3e9c742985772ca1528ae3de7bbbcd53b41a8978cfabaad376a1cb438"
+  },
+  "chunk": 20,
+  "candidates": {
+    "pB": "shortfall_net:u2|3|4+pB, one group (or the world's declared groups): 7802's form, the baseline",
+    "rule:<state>": "the rule (crash_floor.RULE): max(pB, pB with every group's rate floored at the state's floor read at 1.35 x, UB95); a book whose history's cv_upper exceeds crash_floor.GUARD_CV_MAX (or cannot be bounded) is refused: not graded, counted in 'refused'",
+    "E:1x": "E without the margin, the control: 7804's E at the true floor"
+  },
+  "candidate_grid": {
+    "rule": [
+      "0.5x",
+      "1x",
+      "def0.06",
+      "H0.048"
+    ],
+    "E": [
+      "1x"
+    ]
+  },
+  "floor_states": {
+    "0.5x": "risk declares half the world's true per-asset premium (understates)",
+    "1x": "risk declares the true premium (0 in a crash-free world: a declared 'no crash' backed by ledgered evidence; mixed50 per declared group)",
+    "def0.06": "risk declares nothing: the default 0.06 on every asset",
+    "H0.048": "risk understates (0.5x, or declares 'no crash' without evidence) and the hard minimum 0.048 holds the floor"
+  },
+  "default_floor": {
+    "value": 0.06,
+    "hard_minimum": 0.048,
+    "units": "an asset's own risk units a step, every asset of every group",
+    "lowered_only_by": "a signed declaration ledgered before the openings it governs; below 0.048 only with ledgered external evidence (lockrun/crash_floor.py)"
+  },
+  "worlds_new": {
+    "u50-com-rare": "u50-com with p = 0.001, c = -48 (same premium 0.048)",
+    "u500-com-rare": "u500-com with p = 0.001, c = -48: where the 7803 pilot found E fails with an understated floor",
+    "u50-com-freq": "u50-com with p = 0.016, c = -3 (same premium)",
+    "u50-com-L40": "u50-com with a 40T history",
+    "u50-none": "a 50-asset universe with no crash: the default floor's cost on diversified books, and a declared 'no crash'",
+    "u500-com-rare-c<c0>-g": "u500-com-rare-c<c0> with one GARCH(1,1) market volatility (alpha 0.1, beta 0.85, unit long-run variance, common to every asset, no return factor so the book stays diversified); c0 = 96, 192. The noise floor of the realized edge is about twice the i.i.d. world's (7803: cv 0.10 against 0.05)",
+    "u500-com-rare-c<c0>-L5": "u500-com-rare-c<c0> with a 5T (1,250-step) history instead of 10T; c0 = 96, 192",
+    "u<A>-com-rare-c<c0>": "u<A>-com with p = 0.001, c = -c0 (premium 0.001 c0): c0 = 96, 192, 384 at A = 50 and 500 (premium 0.096, 0.192, 0.384); c0 = 48 is 7804's u<A>-com-rare (premium 0.048)"
+  },
+  "strategies_new": {
+    "ls_all": "u50-com and u50-com-L40 power: long half the universe, short the other half at equal risk (no common crash): the hedged honest book",
+    "harvest": "every null block: the short-group harvester, the book that maximizes the credit the pilots' E (max(A, UB95)) gave a book short a group, summed over the floor states and thresholds, chosen from the history among: short each group, long the highest-rate group against the lowest, and single shorts of the 8 calmest assets for a short (tools/redteam/hurdle_pool_v3.harvest). It proves the no-credit rule against the strategy that would exploit the credit."
+  },
+  "power_new": {
+    "u50-com": "power mode: all, lucky5, single, ls_all",
+    "u50-none": "power mode: all, lucky5, single",
+    "u50-com-L40": "power mode: all, ls_all (what a 4x longer evidence history buys)"
+  },
+  "null_strategies_added": [
+    "harvest"
+  ],
+  "blocks": [
+    {
+      "world": "u500-com",
+      "mode": "null",
+      "paths": 70000
+    },
+    {
+      "world": "u500-com-rare",
+      "mode": "null",
+      "paths": 50000
+    },
+    {
+      "world": "u50-com-rare",
+      "mode": "null",
+      "paths": 50000
+    },
+    {
+      "world": "u50-com",
+      "mode": "null",
+      "paths": 70000
+    },
+    {
+      "world": "u500-com-rare-c96",
+      "mode": "null",
+      "paths": 20000
+    },
+    {
+      "world": "u500-com-rare-c192",
+      "mode": "null",
+      "paths": 20000
+    },
+    {
+      "world": "u500-com-rare-c384",
+      "mode": "null",
+      "paths": 20000
+    },
+    {
+      "world": "u50-com-rare-c96",
+      "mode": "null",
+      "paths": 20000
+    },
+    {
+      "world": "u50-com-rare-c192",
+      "mode": "null",
+      "paths": 20000
+    },
+    {
+      "world": "u50-com-rare-c384",
+      "mode": "null",
+      "paths": 20000
+    },
+    {
+      "world": "u500-com-rare-c96-g",
+      "mode": "null",
+      "paths": 20000
+    },
+    {
+      "world": "u500-com-rare-c96-L5",
+      "mode": "null",
+      "paths": 20000
+    }
+  ],
+  "estimate": {
+    "s_per_path_8_workers": {
+      "u500-com-null": 0.7452,
+      "u500-com-rare-null": 0.7807,
+      "u50-com-rare-null": 0.543,
+      "u50-com-null": 0.501,
+      "u500-com-rare-c96-null": 0.9045,
+      "u500-com-rare-c192-null": 1.0841,
+      "u500-com-rare-c384-null": 1.1483,
+      "u50-com-rare-c96-null": 0.6686,
+      "u50-com-rare-c192-null": 0.8369,
+      "u50-com-rare-c384-null": 0.9151,
+      "u500-com-rare-c96-g-null": 0.8834,
+      "u500-com-rare-c96-L5-null": 0.591
+    },
+    "source": "run timings at 8 workers, mean wall per unit: 7804's one start for its worlds and every power world; 7805's starts 1 and 3 (start 2 throttled) x 1.17 (the harvester) for its ten worlds (tools/redteam/scratch/make_7703.py)",
+    "totals": {
+      "7804": 42.6,
+      "7805": 39.1,
+      "cpu_hours": 81.7
+    }
+  },
+  "acceptance": [
+    "u500-com-null:rule:1x",
+    "u500-com-null:rule:def0.06",
+    "u500-com-null:rule:H0.048",
+    "u500-com-rare-null:rule:1x",
+    "u500-com-rare-null:rule:def0.06",
+    "u500-com-rare-null:rule:H0.048",
+    "u50-com-rare-null:rule:1x",
+    "u50-com-rare-null:rule:def0.06",
+    "u50-com-rare-null:rule:H0.048",
+    "u50-com-null:rule:1x",
+    "u50-com-null:rule:def0.06",
+    "u50-com-null:rule:H0.048",
+    "u500-com-rare-c96-null:rule:1x",
+    "u500-com-rare-c192-null:rule:1x",
+    "u500-com-rare-c384-null:rule:1x",
+    "u50-com-rare-c96-null:rule:1x",
+    "u50-com-rare-c192-null:rule:1x",
+    "u50-com-rare-c384-null:rule:1x",
+    "u500-com-rare-c96-g-null:rule:1x",
+    "u500-com-rare-c96-L5-null:rule:1x"
+  ]
+}

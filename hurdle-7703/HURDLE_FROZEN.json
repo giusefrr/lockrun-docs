@@ -1,0 +1,18 @@
+{
+  "files": {
+    "lockrun/hurdle.py": "d4fac42b1f069ed5b8cb6ed4232314e4ca8daa22c1bfb30fff88b22a88c08928",
+    "lockrun/crash_floor.py": "0fd2bd38d3f6d71cf8118ed69944d0d756505584e7a97e4ebf98f5913edaed9d"
+  },
+  "rule": "Ek1.35 with its validity guard (lockrun/crash_floor.py RULE, GUARD_CV_MAX = 0.5046338659282755)",
+  "spec": {
+    "path": "docs/HURDLE_E_RULE_SPEC.md",
+    "sha256": "6dd41fb3e9c742985772ca1528ae3de7bbbcd53b41a8978cfabaad376a1cb438"
+  },
+  "approved": {
+    "by": "Giuseppe Franzoni (owner)",
+    "on": "2026-12-07",
+    "in": "the Claude Code session, typed",
+    "words": "Approvo la spec (sha256 6dd41fb3...b438), scrivi HURDLE_FROZEN.json."
+  },
+  "rule_code_commit": "1fcb9bef3588133c6da48dec13d2286c41111a7d"
+}
